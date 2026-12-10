@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "serviceName": "Pickle Hotdeal Feed",
+  "affiliate": {
+    "provider": "coupang",
+    "partnerId": "AF2458941",
+    "enabled": true,
+    "disclosure": "이 링크를 통해 구매하면 데이터 제공자가 쿠팡 파트너스 활동에 따른 일정액의 수수료를 제공받습니다."
+  },
+  "links": {
+    "goldbox": {
+      "title": "쿠팡 오늘의 골드박스 특가",
+      "originalUrl": "https://www.coupang.com/np/goldbox",
+      "affiliateUrl": "https://link.coupang.com/a/jl8tJbmDNk",
+      "enabled": true
+    }
+  },
+  "products": [],
+  "policy": {
+    "userClickOnly": true,
+    "autoRedirect": false,
+    "requireDisclosure": true,
+    "requireConsentForLinkReplacement": true
+  }
+}
