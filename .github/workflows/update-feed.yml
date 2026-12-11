@@ -6,7 +6,7 @@ on:
     - cron: '17 * * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: hotdeal-feed-update
@@ -27,19 +27,23 @@ jobs:
           python3 -m json.tool feed.json > /dev/null
           echo "JSON validation successful"
 
-      - name: Check affiliate configuration
+      - name: Update hotdeal feed
+        run: python3 scripts/update_feed.py
+
+      - name: Validate updated feed
         run: |
-          python3 - <<'PY'
-          import json
+          python3 -m json.tool feed.json > /dev/null
 
-          with open("affiliate.json", encoding="utf-8") as f:
-              config = json.load(f)
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          link = config["links"]["goldbox"]["affiliateUrl"]
+          git add feed.json
 
-          if not link.startswith("https://link.coupang.com/"):
-              raise ValueError("Invalid affiliate URL")
-
-          print("Affiliate configuration OK")
-          print("Goldbox link registered")
-          PY
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Auto update hotdeal feed"
+            git push origin main
+          fi
