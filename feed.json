@@ -2,8 +2,8 @@
   "schemaVersion": "1.0",
   "serviceName": "Pickle Hotdeal Feed",
   "version": "0.1.0",
-  "updatedAt": "2026-12-10T15:38:00+09:00",
-  "status": "initializing",
+  "updatedAt": "2026-12-11T15:23:46+09:00",
+  "status": "active",
   "timezone": "Asia/Seoul",
   "affiliateConfigUrl": "https://raw.githubusercontent.com/hppro2389-maker/pickle-hotdeal-feed/main/affiliate.json",
   "disclosure": "이 링크를 통해 구매하면 데이터 제공자가 쿠팡 파트너스 활동에 따른 일정액의 수수료를 제공받습니다.",
@@ -28,8 +28,9 @@
   "quickLinks": [
     {
       "id": "goldbox",
-      "title": "오늘의 쿠팡 전체 특가 보기",
+      "title": "쿠팡 오늘의 골드박스 특가",
       "affiliateKey": "goldbox",
+      "affiliateUrl": "https://link.coupang.com/a/jl8tJbmDNk",
       "enabled": true
     }
   ],
